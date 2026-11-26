@@ -1,0 +1,10 @@
+{
+	"node": "n8n-nodes-partnerbee.partnerBeeTrigger",
+	"nodeVersion": "1.0",
+	"codexVersion": "1.0",
+	"categories": ["Marketing & Content", "Sales"],
+	"resources": {
+		"credentialDocumentation": [{ "url": "https://dashboard.partnerbee.app" }],
+		"primaryDocumentation": [{ "url": "https://partnerbee.app" }]
+	}
+}
