@@ -1,6 +1,6 @@
 {
   "name": "@mamutetech/n8n-nodes-partnerbee",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "PartnerBee nodes for n8n: trigger on new affiliates and conversions, add affiliates, record conversions.",
   "license": "MIT",
   "homepage": "https://partnerbee.app",
