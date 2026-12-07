@@ -1,4 +1,4 @@
-# n8n-nodes-partnerbee
+# @mamutetech/n8n-nodes-partnerbee
 
 n8n community nodes for [PartnerBee](https://partnerbee.app): affiliate and referral programs.
 
@@ -22,7 +22,7 @@ In PartnerBee, open **Settings › API keys** at [dashboard.partnerbee.app](http
 
 ## Installation
 
-Follow the [community nodes installation guide](https://docs.n8n.io/integrations/community-nodes/installation/) and install `n8n-nodes-partnerbee`.
+Follow the [community nodes installation guide](https://docs.n8n.io/integrations/community-nodes/installation/) and install `@mamutetech/n8n-nodes-partnerbee`.
 
 ## Development
 
