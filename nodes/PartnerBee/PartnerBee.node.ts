@@ -249,6 +249,7 @@ export class PartnerBee implements INodeType {
 					{ name: 'Referral Code / Cookie', value: 'cookie_id', description: 'The ref code or the PartnerBee cookie of the visit' },
 					{ name: 'Customer ID', value: 'customer_id', description: 'Renewals of a tracked customer go to the same affiliate' },
 				],
+				required: true,
 				default: 'cookie_id',
 				displayOptions: { show: { resource: ['conversion'], operation: ['create'] } },
 			},

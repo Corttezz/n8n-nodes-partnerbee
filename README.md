@@ -8,7 +8,7 @@ n8n community nodes for [PartnerBee](https://partnerbee.app): affiliate and refe
 - New Affiliate: an affiliate joins or applies to one of your programs (one item per program membership).
 - New Conversion: a sale or renewal is attributed to an affiliate.
 
-The first poll only records what already exists; after that each new item fires once. "Fetch test event" returns the latest one. Program ID filters to one program.
+The first poll only records what already exists; after that each new item fires once. "Fetch test event" returns the latest one. **Additional Options › Program ID** filters to one program.
 
 **PartnerBee**
 - Affiliate › Add to Program: idempotent per email and program, so a re-run returns the same affiliate. No email goes out unless Send Invite is on.
@@ -24,11 +24,23 @@ In PartnerBee, open **Settings › API keys** at [dashboard.partnerbee.app](http
 
 Follow the [community nodes installation guide](https://docs.n8n.io/integrations/community-nodes/installation/) and install `@mamutetech/n8n-nodes-partnerbee`.
 
-## Development
+## Example: record a sale from your checkout
 
-`npm install`, then `npm run build` and `npm run lint` (the `n8n-node` CLI). `npm run dev` starts a local n8n with the nodes loaded. To try it against staging, set the credential's API URL to `https://api-staging.partnerbee.app`.
+A common flow is **Webhook** (or your shop's trigger) → **PartnerBee › Conversion › Create**.
 
-This folder lives in the PartnerBee backend repository with the Zapier and Make apps. n8n only verifies packages published to npm from GitHub Actions with provenance (`.github/workflows/publish.yml`), so publishing needs this folder in a GitHub repository with npm Trusted Publishing set up.
+1. Add a **PartnerBee** node and pick **Conversion** › **Create**.
+2. Fill in:
+   - **Amount**: the order total, for example `{{ $json.total }}` → `49.90`
+   - **Attribute By**: **Referral Code / Cookie**
+   - **Value**: the `ref` code or PartnerBee cookie your site stored for the visit, for example `{{ $json.ref }}` → `maria10`
+   - **Additional Fields › External ID**: your order ID, for example `{{ $json.order_id }}` → `order_1042`
+3. Run the node. The output is the conversion PartnerBee recorded, with `order_amount` and `commission_amount` as numbers and `deduped: false`. Running it again with the same External ID records nothing new and returns the same conversion with `deduped: true`. If the customer is past the commission window, the output is `{ "id": null, "ignored": "..." }` with the reason, and the workflow does not fail.
+
+To act on new affiliates instead, start the workflow with **PartnerBee Trigger** › **New Affiliate** (optionally set **Additional Options › Program ID** to watch one program) and send each new affiliate to your CRM or chat tool.
+
+## Upgrading to 0.1.2
+
+Program ID on the PartnerBee Trigger moved to **Additional Options**. If an existing trigger filtered by program, open it and set **Additional Options › Program ID** again; otherwise it watches all programs.
 
 ## Compatibility
 

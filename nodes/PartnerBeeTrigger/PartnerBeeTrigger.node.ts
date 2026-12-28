@@ -50,18 +50,28 @@ export class PartnerBeeTrigger implements INodeType {
 				default: 'conversion',
 			},
 			{
-				displayName: 'Program ID',
-				name: 'programId',
-				type: 'string',
-				default: '',
-				description: 'Only this program. Leave empty for all.',
+				displayName: 'Additional Options',
+				name: 'options',
+				type: 'collection',
+				placeholder: 'Add Option',
+				default: {},
+				options: [
+					{
+						displayName: 'Program ID',
+						name: 'programId',
+						type: 'string',
+						default: '',
+						description: 'Only this program. Leave empty for all.',
+					},
+				],
 			},
 		],
 	};
 
 	async poll(this: IPollFunctions): Promise<INodeExecutionData[][] | null> {
 		const event = this.getNodeParameter('event') as string;
-		const programId = this.getNodeParameter('programId') as string;
+		const options = this.getNodeParameter('options', {}) as { programId?: string };
+		const programId = (options.programId || '').trim();
 		const state = this.getWorkflowStaticData('node') as { key?: string; seen?: string[] };
 		const key = `${event}:${programId}`;
 
